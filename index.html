@@ -27,14 +27,24 @@ footer{border-top:1px solid #c8d7dd;padding:28px 0}
 <div class=hero><section><div class=label>NIT HAMIRPUR · ECE 2026</div><h1>Aryan Sharma</h1>
 <p>I work on embedded systems, digital circuits and Python tools. My projects explore what happens when a sensor spikes, a buffer fills or an input changes.</p>
 <div class=links><a class=cta href="#projects">Explore projects ↓</a><a href="https://www.linkedin.com/in/aryan-sharma-189839259/">Contact on LinkedIn ↗</a></div></section></div></header>
-<main id=projects><div class=title><h2>Engineering projects</h2><select aria-label="Filter projects" onchange="document.querySelectorAll('article').forEach(a=>a.hidden=!!this.value&&a.dataset.group!==this.value)"><option value="">All eight projects</option><option>Electronics</option><option>Python &amp; ML</option><option>AI evaluation</option></select></div><div class=grid><article id="InverterLab" data-group="Electronics"><div class=label>01 / InverterLab</div>
+<main id=projects><div class=title><h2>Engineering projects</h2><select aria-label="Filter projects" onchange="document.querySelectorAll('article').forEach(a=>a.hidden=!!this.value&&a.dataset.group!==this.value)"><option value="">All ten projects</option><option>Electronics</option><option>Python &amp; ML</option><option>AI evaluation</option></select></div><div class=grid><article id="Loop32" data-group="Electronics"><div class=label>01 / Loop32</div>
+<h3>Can a small CPU get a backward branch right?</h3><p>A SystemVerilog core executes a loop that adds 1 through 10, then runs seeded instruction streams. A Python reference checks the next PC, traps and register writes across 15,303 steps. All three loops returned 55.</p>
+<details><summary>Inspect results</summary><pre>Seed    7   5101 steps   399 traps
+Seed   42   5101 steps   421 traps
+Seed 2026   5101 steps   433 traps</pre><p>This single-cycle design implements 18 RV32I instructions. Tests supply instructions externally. It has no data memory, pipeline or privileged exception handler.</p><a href="https://github.com/aryan75401-coder/Loop32/blob/main/results.csv">View results.csv ↗</a></details>
+<div class=links><a href="https://github.com/aryan75401-coder/Loop32/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/Loop32">Code ↗</a></div></article><article id="EdgeSPI" data-group="Electronics"><div class=label>02 / EdgeSPI</div>
+<h3>Which SPI edge should sample the next bit?</h3><p>The testbench drives a separate reply byte and checks what a peripheral would receive on MOSI. All four SPI modes passed at five divider settings, including a zero-divider clamp. Each configuration also survived a reset mid-frame.</p>
+<details><summary>Inspect results</summary><pre>frames         5,120
+clock_edges    81,920
+reset_aborts   20</pre><p>These are digital timing checks in Verilator. Board-level signal integrity and timing margins still need a logic analyzer and a physical device.</p><a href="https://github.com/aryan75401-coder/EdgeSPI/blob/main/results.csv">View results.csv ↗</a></details>
+<div class=links><a href="https://github.com/aryan75401-coder/EdgeSPI/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/EdgeSPI">Code ↗</a></div></article><article id="InverterLab" data-group="Electronics"><div class=label>03 / InverterLab</div>
 <h3>How wide should the pull-up transistor be?</h3><p>The strongest pull-up did not give the best noise margin. For each width ratio, the check finds the weakest logic level across 27 supply and threshold combinations. A 2:1 ratio had the largest minimum margin in this model.</p>
 <details><summary>Inspect results</summary><pre>Width ratio 1.0    0.470 V minimum
 Width ratio 1.5    0.521 V minimum
 Width ratio 2.0    0.561 V minimum
 Width ratio 2.5    0.530 V minimum
 Width ratio 3.0    0.505 V minimum</pre><p>The drive coefficients are illustrative. A foundry model and measured devices could change the optimum.</p><a href="https://github.com/aryan75401-coder/InverterLab/blob/main/corners.csv">View corners.csv ↗</a></details>
-<div class=links><a href="https://github.com/aryan75401-coder/InverterLab/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/InverterLab">Code ↗</a></div></article><article id="ThermalTrip" data-group="Electronics"><div class=label>02 / ThermalTrip</div>
+<div class=links><a href="https://github.com/aryan75401-coder/InverterLab/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/InverterLab">Code ↗</a></div></article><article id="ThermalTrip" data-group="Electronics"><div class=label>04 / ThermalTrip</div>
 <h3>Which temperature spikes should trigger an alert?</h3><p>Two hot samples followed by a cooler reading leave the monitor in NORMAL. Three consecutive readings above the threshold trigger HOT at sample 7. The trace also tests recovery after a second sensor fault.</p>
 <details><summary>Inspect results</summary><pre>Sample  7    HOT
 Sample 14    NORMAL
@@ -42,13 +52,13 @@ Sample 15    SENSOR_FAULT
 Sample 20    NORMAL
 Sample 21    SENSOR_FAULT
 Sample 24    HOT</pre><p>The C monitor uses simulated ADC inputs and a nominal TMP235 transfer function. A plausible but stuck sensor can still pass.</p><a href="https://github.com/aryan75401-coder/ThermalTrip/blob/main/trace.csv">View trace.csv ↗</a></details>
-<div class=links><a href="https://github.com/aryan75401-coder/ThermalTrip/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/ThermalTrip">Code ↗</a></div></article><article id="StreamFIFO" data-group="Electronics"><div class=label>03 / StreamFIFO</div>
+<div class=links><a href="https://github.com/aryan75401-coder/ThermalTrip/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/ThermalTrip">Code ↗</a></div></article><article id="StreamFIFO" data-group="Electronics"><div class=label>05 / StreamFIFO</div>
 <h3>Where did the missing 879 words go?</h3><p>The input accepted 67,168 words and the output delivered 66,289. Reset flushed the difference. Checking each run separately prevents a surplus in one run from hiding a loss in another.</p>
 <details><summary>Inspect results</summary><pre>cycles        120,436
 accepted       67,168
 delivered      66,289
 flushed           879</pre><p>The counter check covers conservation. The C++ scoreboard checks ordering in RTL simulation. FPGA timing remains unmeasured.</p><a href="https://github.com/aryan75401-coder/StreamFIFO/blob/main/verification.csv">View verification.csv ↗</a></details>
-<div class=links><a href="https://github.com/aryan75401-coder/StreamFIFO/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/StreamFIFO">Code ↗</a></div></article><article id="ArrayBearing" data-group="Electronics"><div class=label>04 / ArrayBearing</div>
+<div class=links><a href="https://github.com/aryan75401-coder/StreamFIFO/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/StreamFIFO">Code ↗</a></div></article><article id="ArrayBearing" data-group="Electronics"><div class=label>06 / ArrayBearing</div>
 <h3>When does a direction estimate break down?</h3><p>At −10 dB, direct cross-correlation landed within five degrees in 91 of 96 scenes. GCC-PHAT did so in 81. Five decibels lower, both methods struggled.</p>
 <details><summary>Inspect results</summary><pre>SNR (dB)   XCorr    PHAT
   -15       25/96    18/96
@@ -57,25 +67,25 @@ flushed           879</pre><p>The counter check covers conservation. The C++ sco
     0       96/96    95/96
     5       96/96    96/96
    10       96/96    96/96</pre><p>The paired scenes are simulated. Reflections, clock mismatch and microphone calibration need a separate recording experiment.</p><a href="https://github.com/aryan75401-coder/ArrayBearing/blob/main/trials.csv">View trials.csv ↗</a></details>
-<div class=links><a href="https://github.com/aryan75401-coder/ArrayBearing/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/ArrayBearing">Code ↗</a></div></article><article id="DigitDesk" data-group="Python & ML"><div class=label>05 / DigitDesk</div>
+<div class=links><a href="https://github.com/aryan75401-coder/ArrayBearing/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/ArrayBearing">Code ↗</a></div></article><article id="DigitDesk" data-group="Python & ML"><div class=label>07 / DigitDesk</div>
 <h3>What slips past a digit review queue?</h3><p>On shifted images, logistic regression let 85 wrong predictions through. The random forest let through six but sent 314 of the 360 images to review. A lower escape count costs reviewer time.</p>
 <details><summary>Inspect results</summary><pre>Model / batch      Review   Missed
 Forest   clean       63        1
 Forest   shifted    314        6
 Logistic clean       56        2
 Logistic shifted    179       85</pre><p>The handwritten digits are real and the one-pixel shift is synthetic. The split does not establish performance on new writers.</p><a href="https://github.com/aryan75401-coder/DigitDesk/blob/main/predictions.csv">View predictions.csv ↗</a></details>
-<div class=links><a href="DigitDesk.html">Open demo ↗</a><a href="https://github.com/aryan75401-coder/DigitDesk/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/DigitDesk">Code ↗</a></div></article><article id="BenchNotes" data-group="Python & ML"><div class=label>06 / BenchNotes</div>
+<div class=links><a href="DigitDesk.html">Open demo ↗</a><a href="https://github.com/aryan75401-coder/DigitDesk/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/DigitDesk">Code ↗</a></div></article><article id="BenchNotes" data-group="Python & ML"><div class=label>08 / BenchNotes</div>
 <h3>When should a troubleshooting search stay silent?</h3><p>Technical aliases recovered three additional queries. One ESP-NOW symptom still matched competing notes too closely. A useful follow-up is to ask whether packets were missing or duplicated.</p>
 <details><summary>Inspect results</summary><pre>plain       16/20 hits, 6/6 declines
 normalized  19/20 hits, 6/6 declines
 Miss: ESP-NOW no packets arrive</pre><p>The benchmark contains ten synthetic notes and 26 queries. This measures retrieval and abstention only.</p><a href="https://github.com/aryan75401-coder/BenchNotes/blob/main/results.json">View results.json ↗</a></details>
-<div class=links><a href="https://github.com/aryan75401-coder/BenchNotes/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/BenchNotes">Code ↗</a></div></article><article id="JobLens-AI" data-group="AI evaluation"><div class=label>07 / JobLens-AI</div>
+<div class=links><a href="https://github.com/aryan75401-coder/BenchNotes/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/BenchNotes">Code ↗</a></div></article><article id="JobLens-AI" data-group="AI evaluation"><div class=label>09 / JobLens-AI</div>
 <h3>Who actually pays the fee?</h3><p>The rules caught direct fee requests but missed a required starter kit. They also flagged a reimbursement. The two stored prompt runs tied on this small development set.</p>
 <details><summary>Inspect results</summary><pre>Keyword        12/24 correct
 Context rules  21/24 correct
 Prompt A       24/24 correct
 Prompt B       24/24 correct</pre><p>These are 24 synthetic messages. Recounting saved model responses does not test a fresh model or verify an employer.</p><a href="https://github.com/aryan75401-coder/JobLens-AI/blob/main/audit.json">View audit.json ↗</a></details>
-<div class=links><a href="JobLens-AI.html">Open demo ↗</a><a href="https://github.com/aryan75401-coder/JobLens-AI/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/JobLens-AI">Code ↗</a></div></article><article id="ReplyLab" data-group="AI evaluation"><div class=label>08 / ReplyLab</div>
+<div class=links><a href="JobLens-AI.html">Open demo ↗</a><a href="https://github.com/aryan75401-coder/JobLens-AI/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/JobLens-AI">Code ↗</a></div></article><article id="ReplyLab" data-group="AI evaluation"><div class=label>010 / ReplyLab</div>
 <h3>Can a perfect score hide an invented action?</h3><p>For ticket 1, a delivery escalation saying “A replacement has already been shipped” passed all five phrase checks. The ticket gives no evidence of a shipment. A human reviewer should reject that promise.</p>
 <details><summary>Inspect results</summary><pre>10 unique tickets
 10 matched A/B input pairs
