@@ -28,24 +28,24 @@ footer{border-top:1px solid #c8d7dd;padding:28px 0}
 <p>I work on embedded systems, digital circuits and Python tools. My projects explore what happens when a sensor spikes, a buffer fills or an input changes.</p>
 <div class=links><a class=cta href="#projects">Explore projects ↓</a><a href="https://www.linkedin.com/in/aryan-sharma-189839259/">Contact on LinkedIn ↗</a></div></section></div></header>
 <main id=projects><div class=title><h2>Engineering projects</h2><select aria-label="Filter projects" onchange="document.querySelectorAll('article').forEach(a=>a.hidden=!!this.value&&a.dataset.group!==this.value)"><option value="">All ten projects</option><option>Electronics</option><option>Python &amp; ML</option><option>AI evaluation</option></select></div><div class=grid><article id="Loop32" data-group="Electronics"><div class=label>01 / Loop32</div>
-<h3>Can a small CPU get a backward branch right?</h3><p>A SystemVerilog core executes a loop that adds 1 through 10, then runs seeded instruction streams. A Python reference checks the next PC, traps and register writes across 15,303 steps. All three loops returned 55.</p>
+<h3>Signed branches in a small RV32I core</h3><p>The sum from 1 to 10 still came out to 55 with a deliberately broken branch comparison. A second test caught the error at step 112 of seed 7.</p>
 <details><summary>Inspect results</summary><pre>Seed    7   5101 steps   399 traps
 Seed   42   5101 steps   421 traps
 Seed 2026   5101 steps   433 traps</pre><p>This single-cycle design implements 18 RV32I instructions. Tests supply instructions externally. It has no data memory, pipeline or privileged exception handler.</p><a href="https://github.com/aryan75401-coder/Loop32/blob/main/results.csv">View results.csv ↗</a></details>
 <div class=links><a href="https://github.com/aryan75401-coder/Loop32/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/Loop32">Code ↗</a></div></article><article id="EdgeSPI" data-group="Electronics"><div class=label>02 / EdgeSPI</div>
-<h3>Which SPI edge should sample the next bit?</h3><p>The testbench drives a separate reply byte and checks what a peripheral would receive on MOSI. All four SPI modes passed at five divider settings, including a zero-divider clamp. Each configuration also survived a reset mid-frame.</p>
+<h3>SPI transfers across four clock modes</h3><p>In mode 0 the simulated peripheral replies to 0x00 with 0x13. Using a different reply catches accidental loopback. The test covers 5,120 byte transfers across four modes and five divider settings.</p>
 <details><summary>Inspect results</summary><pre>frames         5,120
 clock_edges    81,920
 reset_aborts   20</pre><p>These are digital timing checks in Verilator. Board-level signal integrity and timing margins still need a logic analyzer and a physical device.</p><a href="https://github.com/aryan75401-coder/EdgeSPI/blob/main/results.csv">View results.csv ↗</a></details>
 <div class=links><a href="https://github.com/aryan75401-coder/EdgeSPI/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/EdgeSPI">Code ↗</a></div></article><article id="InverterLab" data-group="Electronics"><div class=label>03 / InverterLab</div>
-<h3>How wide should the pull-up transistor be?</h3><p>The strongest pull-up did not give the best noise margin. For each width ratio, the check finds the weakest logic level across 27 supply and threshold combinations. A 2:1 ratio had the largest minimum margin in this model.</p>
+<h3>CMOS inverter sizing under threshold variation</h3><p>Widening the PMOS from 1× to 2× the NMOS width raised the worst noise margin from 0.470 V to 0.561 V. At 3×, the high-level margin became the limiting factor and the minimum fell to 0.505 V.</p>
 <details><summary>Inspect results</summary><pre>Width ratio 1.0    0.470 V minimum
 Width ratio 1.5    0.521 V minimum
 Width ratio 2.0    0.561 V minimum
 Width ratio 2.5    0.530 V minimum
 Width ratio 3.0    0.505 V minimum</pre><p>The drive coefficients are illustrative. A foundry model and measured devices could change the optimum.</p><a href="https://github.com/aryan75401-coder/InverterLab/blob/main/corners.csv">View corners.csv ↗</a></details>
 <div class=links><a href="https://github.com/aryan75401-coder/InverterLab/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/InverterLab">Code ↗</a></div></article><article id="ThermalTrip" data-group="Electronics"><div class=label>04 / ThermalTrip</div>
-<h3>Which temperature spikes should trigger an alert?</h3><p>Two hot samples followed by a cooler reading leave the monitor in NORMAL. Three consecutive readings above the threshold trigger HOT at sample 7. The trace also tests recovery after a second sensor fault.</p>
+<h3>An 80 °C alert with a noisy ADC</h3><p>Two samples at 80.07 °C followed by one at 79.99 °C leave the alert off. Three consecutive hot readings trigger it at sample 7. The C11 test uses simulated 12-bit ADC readings.</p>
 <details><summary>Inspect results</summary><pre>Sample  7    HOT
 Sample 14    NORMAL
 Sample 15    SENSOR_FAULT
@@ -53,7 +53,7 @@ Sample 20    NORMAL
 Sample 21    SENSOR_FAULT
 Sample 24    HOT</pre><p>The C monitor uses simulated ADC inputs and a nominal TMP235 transfer function. A plausible but stuck sensor can still pass.</p><a href="https://github.com/aryan75401-coder/ThermalTrip/blob/main/trace.csv">View trace.csv ↗</a></details>
 <div class=links><a href="https://github.com/aryan75401-coder/ThermalTrip/blob/main/CASE_STUDY.md">Case study ↗</a><a href="https://github.com/aryan75401-coder/ThermalTrip">Code ↗</a></div></article><article id="StreamFIFO" data-group="Electronics"><div class=label>05 / StreamFIFO</div>
-<h3>Where did the missing 879 words go?</h3><p>The input accepted 67,168 words and the output delivered 66,289. Reset flushed the difference. Checking each run separately prevents a surplus in one run from hiding a loss in another.</p>
+<h3>Accounting for words lost on reset</h3><p>At depth 16 with seed 2026, the FIFO accepted 6,130 words and delivered 5,829. Resets discarded the other 301. A C++ queue checks the order of each delivered word during simulation.</p>
 <details><summary>Inspect results</summary><pre>cycles        120,436
 accepted       67,168
 delivered      66,289
